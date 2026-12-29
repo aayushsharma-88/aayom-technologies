@@ -75,6 +75,45 @@ export function ContactForm() {
     return Object.keys(errors).length === 0;
   };
 
+  const sendViaFormSubmit = async (): Promise<boolean> => {
+    try {
+      const fallbackResponse = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(siteConfig.contact.email)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: form.fullName.trim(),
+            business: form.businessName.trim() || "Not provided",
+            email: form.email.trim(),
+            phone: form.phone.trim() || "Not provided",
+            service: form.service.trim(),
+            budget: form.budget.trim(),
+            message: form.description.trim(),
+            _subject: `New Project Inquiry: ${form.service.trim()} — ${form.fullName.trim()}`,
+            _replyto: form.email.trim(),
+            _template: "table",
+            _captcha: "false",
+          }),
+        }
+      );
+
+      if (!fallbackResponse.ok) {
+        return false;
+      }
+
+      const fallbackData = await fallbackResponse.json();
+      return (
+        fallbackData?.success === true || fallbackData?.success === "true"
+      );
+    } catch {
+      return false;
+    }
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSubmitStatus(null);
@@ -96,6 +135,25 @@ export function ContactForm() {
       });
 
       const data = await response.json();
+
+      if (response.status === 503 && data?.fallback === "formsubmit") {
+        const sent = await sendViaFormSubmit();
+        if (sent) {
+          setSubmitStatus({
+            type: "success",
+            message:
+              "Thank you! Your project inquiry has been sent successfully. We will review your requirements and respond shortly.",
+          });
+          setForm(initialFormState);
+          setFieldErrors({});
+          return;
+        }
+        setSubmitStatus({
+          type: "error",
+          message: `Unable to send your inquiry right now. Please try again or email us directly at ${siteConfig.contact.email}.`,
+        });
+        return;
+      }
 
       if (!response.ok) {
         setSubmitStatus({

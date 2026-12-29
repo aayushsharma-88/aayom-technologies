@@ -122,7 +122,8 @@ export async function POST(req: NextRequest) {
     if (!apiKey || apiKey === "re_your_api_key_here") {
       return NextResponse.json(
         {
-          error: `Email delivery is not yet configured on the server (missing RESEND_API_KEY). Please set RESEND_API_KEY in your environment variables, or email us directly at ${siteConfig.contact.email}.`,
+          fallback: "formsubmit",
+          error: "Resend API key is not configured; using fallback email delivery.",
         },
         { status: 503 }
       );
