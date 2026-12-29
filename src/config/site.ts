@@ -43,8 +43,9 @@ export const siteConfig: SiteConfig = {
     "AAYOM Technologies is a technology-driven digital agency focused on creating modern websites, powerful web applications, and innovative digital experiences.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
     process.env.URL ||
-    "https://aayomtechnologies.com",
+    "https://aayom-technologies.netlify.app",
   logo: {
     src: "/images/brand/aayom-logo.jpg",
     alt: "AAYOM TECHNOLOGIES Official Logo",
