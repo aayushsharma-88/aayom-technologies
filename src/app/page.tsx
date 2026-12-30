@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getActiveServices } from "@/config/services";
 import { portfolioProjects } from "@/config/portfolio";
@@ -257,6 +257,26 @@ export default function HomePage() {
                       <Mail className="h-4 w-4" />
                       {siteConfig.contact.email}
                     </a>
+                    {siteConfig.contact.phone && (
+                      <a
+                        href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-4 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                      >
+                        <Phone className="h-4 w-4" />
+                        {siteConfig.contact.phone}
+                      </a>
+                    )}
+                    {siteConfig.contact.whatsappNumber && (
+                      <a
+                        href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-4 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        Chat with our team
+                      </a>
+                    )}
                   </div>
                 </div>
 

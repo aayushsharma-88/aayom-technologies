@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ContactForm } from "@/components/sections/ContactForm";
 
@@ -24,7 +24,7 @@ export default function ContactPage() {
             </h1>
             <p className="text-base sm:text-lg leading-relaxed text-[#71809E]">
               Share your project requirements using the form below or reach out
-              directly via our official email or LinkedIn.
+              directly via our official email, phone, WhatsApp, or LinkedIn.
             </p>
           </div>
         </div>
@@ -42,8 +42,8 @@ export default function ContactPage() {
                     Direct Channels
                   </h2>
                   <p className="mt-2 text-sm text-[#71809E] leading-relaxed">
-                    Prefer to reach out directly? Use our official business email
-                    or connect on LinkedIn.
+                    Prefer to reach out directly? Use our official email, phone,
+                    WhatsApp, or connect on LinkedIn.
                   </p>
                 </div>
 
@@ -64,6 +64,47 @@ export default function ContactPage() {
                       </p>
                     </div>
                   </a>
+
+                  {siteConfig.contact.phone && (
+                    <a
+                      href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
+                      className="flex items-start gap-3.5 rounded-2xl bg-[#F3F7FF] border border-[#1769F5]/15 p-4 hover:border-[#1769F5]/40 transition-colors group"
+                    >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1769F5] text-white">
+                        <Phone className="h-5 w-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#71809E]">
+                          Phone
+                        </p>
+                        <p className="mt-0.5 text-sm font-semibold text-[#101B3C] group-hover:text-[#1769F5]">
+                          {siteConfig.contact.phone}
+                        </p>
+                      </div>
+                    </a>
+                  )}
+
+                  {siteConfig.contact.whatsappNumber && (
+                    <a
+                      href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-start gap-3.5 rounded-2xl bg-[#F3F7FF] border border-[#1769F5]/15 p-4 hover:border-[#1769F5]/40 transition-colors group"
+                    >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white">
+                        <MessageCircle className="h-5 w-5" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#71809E]">
+                          WhatsApp
+                        </p>
+                        <p className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-[#101B3C] group-hover:text-[#1769F5]">
+                          Chat with our team
+                          <ArrowUpRight className="h-4 w-4" />
+                        </p>
+                      </div>
+                    </a>
+                  )}
 
                   <a
                     href={siteConfig.social.linkedin}

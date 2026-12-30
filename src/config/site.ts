@@ -52,9 +52,8 @@ export const siteConfig: SiteConfig = {
   },
   contact: {
     email: "aayom.technologies@gmail.com",
-    // Keep personal phone and WhatsApp unset until an official business number is supplied.
-    phone: undefined,
-    whatsappNumber: undefined,
+    phone: "+91 9599428518",
+    whatsappNumber: "919599428518",
     location: {
       addressLine: "B159, near Shastri Nagar, Bagh Wali Colony, Jeevan Vihar",
       cityStateZip: "Shastri Nagar, Ghaziabad, Uttar Pradesh 201002",

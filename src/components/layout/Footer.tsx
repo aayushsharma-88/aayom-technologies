@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { legalNavItems, mainNavItems } from "@/config/navigation";
 import { getActiveServices } from "@/config/services";
@@ -27,6 +27,26 @@ export function Footer() {
                 <Mail className="h-3.5 w-3.5 text-[#1769F5]" />
                 {siteConfig.contact.email}
               </a>
+              {siteConfig.contact.phone && (
+                <a
+                  href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#F3F7FF] border border-[#1769F5]/15 px-3.5 py-2 text-xs font-medium text-[#101B3C] hover:border-[#1769F5]/40 hover:text-[#1769F5] transition-colors"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#1769F5]" />
+                  {siteConfig.contact.phone}
+                </a>
+              )}
+              {siteConfig.contact.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#F3F7FF] border border-[#1769F5]/15 px-3.5 py-2 text-xs font-medium text-[#101B3C] hover:border-[#1769F5]/40 hover:text-[#1769F5] transition-colors"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
+                  WhatsApp: Chat with our team
+                </a>
+              )}
               <a
                 href={siteConfig.contact.location.googleMapsUrl}
                 target="_blank"
