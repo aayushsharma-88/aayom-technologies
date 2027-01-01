@@ -75,6 +75,35 @@ export function ContactForm() {
     return Object.keys(errors).length === 0;
   };
 
+  const sendViaNetlifyForms = async (): Promise<boolean> => {
+    try {
+      const payload = new URLSearchParams({
+        "form-name": "contact",
+        subject: `New Project Inquiry: ${form.service.trim()} — ${form.fullName.trim()}`,
+        website: form.website,
+        fullName: form.fullName.trim(),
+        businessName: form.businessName.trim() || "Not provided",
+        email: form.email.trim(),
+        phone: form.phone.trim() || "Not provided",
+        service: form.service.trim(),
+        budget: form.budget.trim(),
+        description: form.description.trim(),
+      });
+
+      const netlifyResponse = await fetch("/__forms.html", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: payload.toString(),
+      });
+
+      return netlifyResponse.ok;
+    } catch {
+      return false;
+    }
+  };
+
   const sendViaFormSubmit = async (): Promise<boolean> => {
     try {
       const fallbackResponse = await fetch(
@@ -137,7 +166,8 @@ export function ContactForm() {
       const data = await response.json();
 
       if (response.status === 503 && data?.fallback === "formsubmit") {
-        const sent = await sendViaFormSubmit();
+        const sent =
+          (await sendViaNetlifyForms()) || (await sendViaFormSubmit());
         if (sent) {
           setSubmitStatus({
             type: "success",
@@ -185,10 +215,12 @@ export function ContactForm() {
 
   return (
     <form
+      name="contact"
       onSubmit={handleSubmit}
       noValidate
       className="surface-card rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6"
     >
+      <input type="hidden" name="form-name" value="contact" />
       {/* Honeypot anti-spam field */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
